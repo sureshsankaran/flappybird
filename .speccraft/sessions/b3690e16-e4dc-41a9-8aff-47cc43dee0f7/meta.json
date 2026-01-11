@@ -266,8 +266,46 @@
       ],
       "timestamp": "2026-01-11T22:19:12.317Z",
       "commitHash": "4c8b89aab469e1bdde50310767b1bfa4a890cbe1"
+    },
+    {
+      "number": 5,
+      "questions": [
+        {
+          "id": "q1",
+          "text": "What are the must-have features for the MVP?",
+          "category": "features"
+        },
+        {
+          "id": "q2",
+          "text": "What features can be deferred to later phases?",
+          "category": "features"
+        },
+        {
+          "id": "q3",
+          "text": "Are there any known risks or blockers?",
+          "category": "constraints"
+        },
+        {
+          "id": "q4",
+          "text": "What documentation or training materials are needed?",
+          "category": "other"
+        },
+        {
+          "id": "q5",
+          "text": "Any other requirements or context not yet covered?",
+          "category": "other"
+        }
+      ],
+      "answers": [
+        {
+          "questionId": "q1",
+          "text": "Use canvas for rendering"
+        }
+      ],
+      "timestamp": "2026-01-11T22:39:10.923Z",
+      "commitHash": "7c3ca5b7dacc311fb0641eaa38ad9d4b6ece61a8"
     }
   ],
   "createdAt": "2026-01-11T21:45:15.251Z",
-  "updatedAt": "2026-01-11T22:19:22.896Z"
+  "updatedAt": "2026-01-11T22:39:19.451Z"
 }
