@@ -26,9 +26,11 @@ A web-based Sudoku puzzle game designed for casual entertainment across all skil
 
 ### Gameplay
 - Multiple difficulty levels (Easy, Medium, Hard, Expert)
-- Hints system
-- Auto-check for errors
+- Hints system - highlights a single cell to guide the player
+- Auto-check for errors - highlights conflicts immediately as entered
 - Pencil marks/notes functionality
+- Unlimited undo/redo moves
+- Solve/give up option - reveals complete solution (marks game as incomplete in stats)
 
 ### Progression
 - Save/resume game progress
@@ -40,7 +42,7 @@ A web-based Sudoku puzzle game designed for casual entertainment across all skil
 - **Platform**: Web browser
 - **Tech Stack**: TBD (web technologies)
 - **Performance**: Fast puzzle generation, responsive UI
-- **Security**: Local storage for progress/stats
+- **Storage**: Local storage for progress/stats
 
 ## Integrations
 
@@ -50,15 +52,25 @@ A web-based Sudoku puzzle game designed for casual entertainment across all skil
 
 ## Constraints & Assumptions
 
-- Browser-based, no server required for core functionality
-- Puzzles generated or pre-loaded client-side
+- Browser-based, no server required
+- Single-player experience
+- Works offline after initial load
 
-## Open Questions
+## Feature Details
 
-- [ ] Specific tech stack preferences (React, Vue, vanilla JS)?
-- [ ] Offline support required?
-- [ ] Leaderboards or social features?
+### Hints System
+- Highlights a single cell that can be solved next
+- Does not reveal the number or explain technique
 
----
+### Error Checking
+- Conflicts highlighted immediately when a number is entered
+- Shows row/column/box violations in real-time
 
-*Interview complete - ready for development planning*
+### Undo/Redo
+- Full move history with unlimited undo/redo
+- History cleared on new game
+
+### Solve/Give Up
+- Reveals complete solution
+- Game not counted as win in statistics
+- Solve time not recorded for leaderboards

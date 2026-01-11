@@ -5,9 +5,69 @@
   "name": "sudoku",
   "seedPrompt": "build sudoku game",
   "status": "active",
-  "currentTurn": 1,
+  "currentTurn": 2,
   "maxTurns": 5,
-  "turns": [],
+  "turns": [
+    {
+      "number": 1,
+      "questions": [
+        {
+          "id": "q1",
+          "text": "What is the primary goal of this Sudoku game - is it for casual entertainment, educational purposes, or competitive play?",
+          "category": "goal",
+          "hint": "Consider whether you want relaxing gameplay, learning tool for logic skills, or leaderboards/challenges"
+        },
+        {
+          "id": "q2",
+          "text": "Who is your target audience - beginners learning Sudoku, experienced players seeking challenges, or a broad range of skill levels?",
+          "category": "users",
+          "hint": "This affects difficulty options, tutorials, hint systems, and puzzle complexity"
+        },
+        {
+          "id": "q3",
+          "text": "What difficulty levels should be available, and do you want features like hints, auto-check for errors, or pencil marks for notes?",
+          "category": "features",
+          "hint": "Think about accessibility vs pure challenge - some players want help, others prefer no assistance"
+        },
+        {
+          "id": "q4",
+          "text": "Should players be able to save progress, track statistics (solve times, win streaks), or have daily puzzles to complete?",
+          "category": "features",
+          "hint": "Persistence and gamification can increase engagement and replay value"
+        },
+        {
+          "id": "q5",
+          "text": "What platform(s) are you targeting - web browser, mobile app, desktop application, or multiple platforms?",
+          "category": "technical",
+          "hint": "This impacts technology choices, touch vs mouse input, and responsive design needs"
+        }
+      ],
+      "answers": [
+        {
+          "questionId": "q1",
+          "text": "fun"
+        },
+        {
+          "questionId": "q2",
+          "text": "all"
+        },
+        {
+          "questionId": "q3",
+          "text": "all levels "
+        },
+        {
+          "questionId": "q4",
+          "text": "yes"
+        },
+        {
+          "questionId": "q5",
+          "text": "web"
+        }
+      ],
+      "timestamp": "2026-01-11T22:23:42.681Z",
+      "commitHash": "e98695f17195536fe2eb33dff39c073a309eafdd"
+    }
+  ],
   "createdAt": "2026-01-11T22:22:20.928Z",
-  "updatedAt": "2026-01-11T22:22:31.209Z"
+  "updatedAt": "2026-01-11T22:24:05.226Z"
 }
