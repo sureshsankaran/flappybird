@@ -1,0 +1,13 @@
+{
+  "id": "b3690e16-e4dc-41a9-8aff-47cc43dee0f7",
+  "projectPath": "/Users/pavittra/flappybird",
+  "projectName": "flappybird",
+  "name": "Initial Spec",
+  "seedPrompt": "lets build flappybird 2d game",
+  "status": "active",
+  "currentTurn": 1,
+  "maxTurns": 5,
+  "turns": [],
+  "createdAt": "2026-01-11T21:45:15.251Z",
+  "updatedAt": "2026-01-11T21:45:25.049Z"
+}
