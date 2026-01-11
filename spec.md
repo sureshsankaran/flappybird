@@ -26,6 +26,10 @@ A web-based Sudoku puzzle game designed for casual entertainment across all skil
 | Intermediate | Casual players | Multiple difficulty levels |
 | Advanced | Experienced players | Hard/expert puzzles, time tracking |
 
+## Technical Requirements
+
+- **Rendering:** Canvas-based rendering for game board
+
 ## Core Features
 
 ### Gameplay
@@ -43,39 +47,25 @@ A web-based Sudoku puzzle game designed for casual entertainment across all skil
 
 ### Social
 - Share daily puzzle results on social media/with friends
-- Shareable completion stats and streaks
+- Shareable completion stats
 
-## Technical Requirements
+## MVP Scope
 
-| Requirement | Specification |
-|-------------|---------------|
-| Platform | Web (responsive) |
-| Frontend | React + TypeScript |
-| Styling | Tailwind CSS |
-| State | Local storage for stats |
-| Hosting | Static hosting (Vercel/Netlify) |
+### Must-Have
+- Canvas-based game rendering
+- Core Sudoku gameplay
+- Multiple difficulty levels
+- Hints and error checking
+- Statistics tracking
+- Daily puzzles
 
-## Data Storage
+### Deferred
+- TBD
 
-- **Statistics:** Local storage (solve times, streaks, completion counts)
-- **Daily Puzzles:** Seeded generation based on date
-- **No backend required** for MVP
+## Risks & Blockers
 
-## UI Components
+- None identified
 
-1. Game board (9x9 grid)
-2. Number input pad
-3. Control buttons (hints, undo, redo, notes toggle)
-4. Timer display
-5. Difficulty selector
-6. Statistics dashboard
-7. Daily challenge banner
-8. Share modal
+## Documentation
 
-## Success Criteria
-
-- Functional Sudoku gameplay across all difficulty levels
-- Working hints and error checking
-- Persistent local statistics
-- Daily puzzle generation
-- Social sharing capability
+- None required
