@@ -1,0 +1,59 @@
+{
+  "number": 5,
+  "questions": [
+    {
+      "id": "q1",
+      "text": "What is your target launch date or development timeline for the Sudoku game?",
+      "category": "timeline",
+      "hint": "e.g., '2 weeks for MVP', '1 month for full release', 'no specific deadline'"
+    },
+    {
+      "id": "q2",
+      "text": "How will you measure success for this game? What are your key metrics?",
+      "category": "timeline",
+      "hint": "e.g., 'daily active users', 'average session length', 'puzzle completion rate', 'user retention'"
+    },
+    {
+      "id": "q3",
+      "text": "Are there specific milestones or phases you want to hit during development?",
+      "category": "timeline",
+      "hint": "e.g., 'core gameplay first, then stats, then daily challenges', 'all features at once'"
+    },
+    {
+      "id": "q4",
+      "text": "What's your minimum viable product (MVP) scope - which features are must-haves for initial launch?",
+      "category": "features",
+      "hint": "e.g., 'just basic gameplay', 'need stats from day one', 'daily puzzles are essential'"
+    },
+    {
+      "id": "q5",
+      "text": "Do you have any budget or resource constraints that might affect the timeline?",
+      "category": "constraints",
+      "hint": "e.g., 'solo developer', 'limited hours per week', 'no budget for paid services'"
+    }
+  ],
+  "answers": [
+    {
+      "questionId": "q1",
+      "text": "asap"
+    },
+    {
+      "questionId": "q2",
+      "text": ""
+    },
+    {
+      "questionId": "q3",
+      "text": ""
+    },
+    {
+      "questionId": "q4",
+      "text": ""
+    },
+    {
+      "questionId": "q5",
+      "text": ""
+    }
+  ],
+  "timestamp": "2026-01-11T22:33:55.686Z",
+  "commitHash": "ad8dc3172edbca040c94a7da294898890766c3b0"
+}
