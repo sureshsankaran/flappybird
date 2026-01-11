@@ -1,0 +1,59 @@
+{
+  "number": 2,
+  "questions": [
+    {
+      "id": "q1",
+      "text": "Should the game include a 'solve' or 'give up' option that reveals the complete solution, and if so, how should this affect the player's statistics?",
+      "category": "features",
+      "hint": "Consider whether revealing solutions should count as a loss, be excluded from stats entirely, or have some other impact on tracking."
+    },
+    {
+      "id": "q2",
+      "text": "How should the hints system work - should it highlight a single cell, reveal a number, or explain the logical technique needed to progress?",
+      "category": "features",
+      "hint": "Different hint styles affect difficulty and learning. Some players want answers, others want to learn solving techniques."
+    },
+    {
+      "id": "q3",
+      "text": "Should players be able to undo/redo moves, and if so, should there be a limit on how many moves can be undone?",
+      "category": "features",
+      "hint": "Unlimited undo makes the game more forgiving; limited undo adds challenge. Consider also whether undo should affect time tracking."
+    },
+    {
+      "id": "q4",
+      "text": "For daily puzzles, should all players receive the same puzzle each day, and should there be a leaderboard or social comparison feature?",
+      "category": "features",
+      "hint": "Shared daily puzzles enable competition and discussion. Consider privacy implications if adding any social features."
+    },
+    {
+      "id": "q5",
+      "text": "How should the auto-check for errors function - should it highlight conflicts immediately as entered, only when requested, or offer both options?",
+      "category": "features",
+      "hint": "Immediate feedback helps beginners but reduces challenge. Consider making this a toggleable setting per difficulty level."
+    }
+  ],
+  "answers": [
+    {
+      "questionId": "q1",
+      "text": "yes"
+    },
+    {
+      "questionId": "q2",
+      "text": "highlight "
+    },
+    {
+      "questionId": "q3",
+      "text": "yes "
+    },
+    {
+      "questionId": "q4",
+      "text": "skip"
+    },
+    {
+      "questionId": "q5",
+      "text": "immediately yes"
+    }
+  ],
+  "timestamp": "2026-01-11T22:29:40.104Z",
+  "commitHash": "d20790c652a5cfc1cd0c37240623ba58dba79ff3"
+}

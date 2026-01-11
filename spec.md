@@ -33,44 +33,59 @@ A web-based Sudoku puzzle game designed for casual entertainment across all skil
 - Solve/give up option - reveals complete solution (marks game as incomplete in stats)
 
 ### Progression
-- Save/resume game progress
-- Daily puzzles
+- Save/resume game progress (local storage only)
+- Daily puzzles with social sharing
 - Statistics tracking (solve times, win streaks, games completed)
+
+### Social
+- Share daily puzzle results on social media/with friends
+- Shareable completion stats and streaks
 
 ## Technical Requirements
 
-- **Platform**: Web browser
-- **Tech Stack**: TBD (web technologies)
-- **Performance**: Fast puzzle generation, responsive UI
-- **Storage**: Local storage for progress/stats
+| Requirement | Specification |
+|-------------|---------------|
+| Platform | Web browser (all browsers including legacy) |
+| Offline Support | Full offline functionality after initial load (PWA) |
+| Puzzle Generation | Local generation only (no external APIs) |
+| Storage | Local storage for progress and stats |
+| Cloud Sync | Not supported |
+| Performance | Fast puzzle generation, responsive UI |
 
-## Integrations
+## Browser Support
 
-| System | Purpose | Priority |
-|--------|---------|----------|
-| Local Storage | Save progress & stats | High |
+- Modern browsers (Chrome, Firefox, Safari, Edge)
+- Legacy browser support required
+- Mobile browsers (iOS Safari, Chrome for Android)
+- Responsive design for all screen sizes
 
-## Constraints & Assumptions
+## Architecture
 
-- Browser-based, no server required
-- Single-player experience
-- Works offline after initial load
+```
+┌─────────────────────────────────────┐
+│           Frontend (PWA)            │
+├─────────────────────────────────────┤
+│  UI Layer (Responsive)              │
+│  Game Logic (Local)                 │
+│  Puzzle Generator (Local)           │
+│  Service Worker (Offline Support)   │
+│  Local Storage (Progress/Stats)     │
+│  Share API (Social Sharing)         │
+└─────────────────────────────────────┘
+```
 
-## Feature Details
+## Data Storage (Local Only)
 
-### Hints System
-- Highlights a single cell that can be solved next
-- Does not reveal the number or explain technique
+- Current game state
+- Saved games per difficulty
+- Player statistics
+- Daily puzzle completion history
+- User preferences
 
-### Error Checking
-- Conflicts highlighted immediately when a number is entered
-- Shows row/column/box violations in real-time
+## Out of Scope
 
-### Undo/Redo
-- Full move history with unlimited undo/redo
-- History cleared on new game
-
-### Solve/Give Up
-- Reveals complete solution
-- Game not counted as win in statistics
-- Solve time not recorded for leaderboards
+- User accounts/authentication
+- Cloud synchronization
+- External puzzle APIs
+- Multiplayer features
+- Leaderboards
