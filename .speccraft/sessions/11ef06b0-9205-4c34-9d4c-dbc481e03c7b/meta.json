@@ -5,7 +5,7 @@
   "name": "sudoku",
   "seedPrompt": "build sudoku game",
   "status": "active",
-  "currentTurn": 4,
+  "currentTurn": 5,
   "maxTurns": 5,
   "turns": [
     {
@@ -184,8 +184,67 @@
       ],
       "timestamp": "2026-01-11T22:30:35.944Z",
       "commitHash": "5c8fbcdfe9ae92c027b4ad2324c9e47f6e86b15f"
+    },
+    {
+      "number": 4,
+      "questions": [
+        {
+          "id": "q1",
+          "text": "What happens if a user starts a game, closes the browser, and returns after several days - should there be any expiration on saved games or session limits?",
+          "category": "constraints",
+          "hint": "Consider storage limits, stale game states, and whether puzzles should 'expire' after a certain period"
+        },
+        {
+          "id": "q2",
+          "text": "How should the game handle network connectivity issues during daily puzzle fetches or when attempting to share results?",
+          "category": "constraints",
+          "hint": "Think about offline fallbacks, retry mechanisms, and graceful degradation"
+        },
+        {
+          "id": "q3",
+          "text": "Are there any limits on how many hints a player can use per game, or should hints be unlimited with appropriate impact on statistics?",
+          "category": "constraints",
+          "hint": "Consider balancing accessibility with maintaining challenge and meaningful stats"
+        },
+        {
+          "id": "q4",
+          "text": "What's the maximum number of undo steps that should be stored, and should undo history persist across browser sessions?",
+          "category": "constraints",
+          "hint": "Memory usage, performance implications, and user expectations for resuming games"
+        },
+        {
+          "id": "q5",
+          "text": "How should the game handle edge cases like browser tab switching during timed games, or users attempting to manipulate local storage for stats?",
+          "category": "constraints",
+          "hint": "Consider timer pausing behavior, basic anti-cheat measures, and data validation"
+        }
+      ],
+      "answers": [
+        {
+          "questionId": "q1",
+          "text": "dont save a session"
+        },
+        {
+          "questionId": "q2",
+          "text": "start afresh"
+        },
+        {
+          "questionId": "q3",
+          "text": "half the total moves max"
+        },
+        {
+          "questionId": "q4",
+          "text": "half the total moves"
+        },
+        {
+          "questionId": "q5",
+          "text": "keep the state"
+        }
+      ],
+      "timestamp": "2026-01-11T22:32:41.725Z",
+      "commitHash": "3a5edd6a63332a8fbfbc87063b1922301ca35712"
     }
   ],
   "createdAt": "2026-01-11T22:22:20.928Z",
-  "updatedAt": "2026-01-11T22:31:08.919Z"
+  "updatedAt": "2026-01-11T22:33:07.121Z"
 }

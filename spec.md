@@ -8,6 +8,10 @@
 
 A web-based Sudoku puzzle game designed for casual entertainment across all skill levels, featuring statistics tracking and daily challenges.
 
+## Timeline
+
+- **Target Launch:** ASAP
+
 ## Goals & Objectives
 
 - [x] Provide an entertaining Sudoku experience for players of all skill levels
@@ -45,49 +49,33 @@ A web-based Sudoku puzzle game designed for casual entertainment across all skil
 
 | Requirement | Specification |
 |-------------|---------------|
-| Platform | Web browser (desktop + mobile) |
-| Storage | Local storage for stats only (no game sessions) |
-| Offline | Full offline play; daily puzzles require initial fetch |
+| Platform | Web (responsive) |
+| Frontend | React + TypeScript |
+| Styling | Tailwind CSS |
+| State | Local storage for stats |
+| Hosting | Static hosting (Vercel/Netlify) |
 
-## Edge Cases & Behavior
+## Data Storage
 
-| Scenario | Behavior |
-|----------|----------|
-| Browser closed mid-game | Game is lost, start fresh |
-| Network issues during daily puzzle fetch | Start fresh with new fetch attempt |
-| Network issues during share | Fail silently, allow retry |
-| Tab switching during timed game | Timer continues running (preserve state) |
-| Local storage manipulation | No validation - trust client data |
-| Hint limit reached | Disable hint button for remainder of game |
-| Undo limit reached | Disable undo button until redo frees slots |
-
-## Data Models
-
-### Statistics (persisted)
-- Games played/completed per difficulty
-- Best/average solve times
-- Current/longest win streaks
-- Daily puzzle completion history
-
-### Game State (in-memory only)
-- Current board state
-- Move history (capped at half total moves)
-- Hints used count
-- Timer value
+- **Statistics:** Local storage (solve times, streaks, completion counts)
+- **Daily Puzzles:** Seeded generation based on date
+- **No backend required** for MVP
 
 ## UI Components
 
-- 9x9 Sudoku grid with 3x3 box highlighting
-- Number input pad (1-9)
-- Control buttons: Hint, Undo, Redo, Notes toggle, Solve
-- Difficulty selector
-- Timer display
-- Stats dashboard
-- Daily puzzle section with share button
+1. Game board (9x9 grid)
+2. Number input pad
+3. Control buttons (hints, undo, redo, notes toggle)
+4. Timer display
+5. Difficulty selector
+6. Statistics dashboard
+7. Daily challenge banner
+8. Share modal
 
-## Success Metrics
+## Success Criteria
 
-- Daily active users
-- Game completion rate by difficulty
-- Daily puzzle participation rate
-- Share conversion rate
+- Functional Sudoku gameplay across all difficulty levels
+- Working hints and error checking
+- Persistent local statistics
+- Daily puzzle generation
+- Social sharing capability
