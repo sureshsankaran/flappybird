@@ -1,3 +1,5 @@
+# Based on the spec provided in your message, here's the updated specification with the new answers integrated:
+
 # Flappybird - Technical Specification
 
 ## Overview
@@ -20,119 +22,47 @@ Browser-based 2D arcade game where players control a bird navigating through pro
 
 ### Progression System
 - **Unlockable Birds**: 5+ bird character skins earned through score milestones
-- **Personal Best Tracking**: Local storage for offline high score
-- **Global Leaderboards**: Top 100 players displayed, updated in real-time
+- **Global Leaderboards**: Top 100 players displayed, updated in real-time via Supabase
 
 ### Platform Support
-- **Desktop**: Chrome, Firefox, Safari, Edge (latest 2 versions)
-- **Mobile**: iOS Safari 14+, Chrome for Android 90+
-- **Responsive Design**: Scales to viewport, maintains 9:16 aspect ratio
+- **Desktop**: Chrome, Firefox, Safari, Edge
+- **Mobile**: iOS Safari, Android Chrome with touch input
 
 ## Technical Stack
+- **Engine**: Vanilla JavaScript with HTML5 Canvas
+- **Backend**: Supabase (authentication, leaderboards, real-time subscriptions)
+- **Audio**: Web Audio API for chiptune synthesis
+- **Assets**: Pixel art sprites, chiptune audio files
 
-### Frontend
-- **Language**: TypeScript 5.x (strict mode)
-- **Game Engine**: Phaser 3.80+
-- **Build Tool**: Vite
-- **Asset Pipeline**: TexturePacker for sprite sheets, Aseprite export format
+## Constraints
+- **Art Style**: Pixel art only (16x16 or 32x32 sprites, max 32 color palette)
+- **Audio**: Chiptune/8-bit audio exclusively
+- **Database**: Supabase for all backend services
 
-### Backend & Services
-- **Database/Auth**: Supabase
-  - PostgreSQL for leaderboard data
-  - Anonymous authentication for score submission
-  - Row Level Security (RLS) enabled
-- **Hosting**: Vercel or Netlify (static deployment)
-- **CDN**: Included via hosting provider
+## Analytics & Monitoring
+- **Player Analytics**: Session duration, games played, score distribution
+- **Technical Monitoring**: Error tracking, performance metrics, load times
 
-## Data Models
+## Success Metrics
+- **Global Leaderboard Engagement**: Active leaderboard participation, returning players
+- **Player Retention**: Daily/weekly active users competing for high scores
+- **Leaderboard Distribution**: Score spread across top 100 players
 
-### Supabase Schema
-
-```sql
--- Players table (anonymous users)
-CREATE TABLE players (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  display_name VARCHAR(20) NOT NULL,
-  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
-);
-
--- Scores table
-CREATE TABLE scores (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  player_id UUID REFERENCES players(id) ON DELETE CASCADE,
-  score INTEGER NOT NULL CHECK (score >= 0),
-  bird_skin VARCHAR(50) DEFAULT 'default',
-  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
-);
-
--- Indexes for leaderboard queries
-CREATE INDEX idx_scores_score_desc ON scores(score DESC);
-CREATE INDEX idx_scores_created_at ON scores(created_at DESC);
+## Architecture
+```
+┌─────────────┐     ┌─────────────┐
+│   Browser   │────▶│  Supabase   │
+│  (Canvas)   │◀────│  Backend    │
+└─────────────┘     └─────────────┘
+      │                    │
+      ▼                    ▼
+ Local Storage      Leaderboards
+ (offline cache)    (real-time)
 ```
 
-### Local Storage Schema
-```typescript
-interface LocalGameData {
-  personalBest: number;
-  unlockedBirds: string[];
-  soundEnabled: boolean;
-  musicEnabled: boolean;
-  lastPlayedAt: string; // ISO timestamp
-}
+## Data Model
 ```
-
-## Non-Functional Requirements
-
-### Performance
-- **Target Frame Rate**: 60 FPS on mid-range devices (2020+ smartphones, any modern desktop)
-- **Initial Load Time**: < 3 seconds on 4G connection
-- **Asset Budget**: Total game assets < 2MB (compressed)
-- **Memory Usage**: < 100MB RAM during gameplay
-- **Input Latency**: < 16ms response time for tap/click
-
-### Security
-- **Score Validation**: Server-side validation of submitted scores
-  - Maximum plausible score per session: 999
-  - Rate limiting: max 1 score submission per 10 seconds per client
-  - Session duration sanity check (score/time ratio validation)
-- **Input Sanitization**: Display names sanitized, max 20 characters, alphanumeric + limited symbols
-- **RLS Policies**: Users can only insert their own scores, read all scores
-- **No Sensitive Data**: No personal information collected beyond display name
-
-### Data Privacy
-- **Anonymous Play**: No account required, anonymous Supabase auth tokens
-- **Minimal Data Collection**: Only display name and score stored
-- **GDPR Considerations**: No cookies for tracking, no third-party analytics
-- **Data Retention**: Scores retained indefinitely for leaderboard integrity
-
-### Offline Functionality
-- **Global Leaderboard Only**: No offline mode for leaderboards
-- **Offline Gameplay**: Game playable offline after initial load (PWA caching)
-- **Score Sync**: Offline scores stored locally, synced when connection restored
-- **Service Worker**: Cache game assets for offline play capability
-
-### Accessibility
-- **High Contrast Mode**: Optional high contrast bird/pipe colors
-- **Screen Reader**: Game over screen announces final score
-- **Reduced Motion**: Option to disable parallax effects
-
-### Browser Compatibility
-| Browser | Minimum Version |
-|---------|-----------------|
-| Chrome | 90+ |
-| Firefox | 88+ |
-| Safari | 14+ |
-| Edge | 90+ |
-| Mobile Safari | 14+ |
-| Chrome Android | 90+ |
-
-## Acceptance Criteria
-
-1. Bird responds to input within 1 frame (16ms)
-2. Game maintains 60 FPS with 10+ pipes on screen
-3. Leaderboard loads within 500ms
-4. Score submission succeeds within 1 second
-5. Game loads and is playable within 3 seconds on 4G
-6. All unlockable birds persist across sessions
-7. Collision detection has zero false positives/negatives
-8. Audio plays without latency on first interaction
+users: { id, username, created_at }
+scores: { id, user_id, score, created_at }
+unlocks: { user_id, bird_skin, unlocked_at }
+```

@@ -1,0 +1,54 @@
+{
+  "number": 3,
+  "questions": [
+    {
+      "id": "q1",
+      "text": "What are the performance requirements (speed, scale, load)?",
+      "category": "technical"
+    },
+    {
+      "id": "q2",
+      "text": "What security requirements must be met?",
+      "category": "constraints"
+    },
+    {
+      "id": "q3",
+      "text": "Are there any third-party APIs or services to integrate?",
+      "category": "integrations"
+    },
+    {
+      "id": "q4",
+      "text": "What are the data privacy requirements?",
+      "category": "constraints"
+    },
+    {
+      "id": "q5",
+      "text": "Should this support offline functionality?",
+      "category": "technical"
+    }
+  ],
+  "answers": [
+    {
+      "questionId": "q1",
+      "text": "pixel art"
+    },
+    {
+      "questionId": "q2",
+      "text": "chiptune"
+    },
+    {
+      "questionId": "q3",
+      "text": "supabase"
+    },
+    {
+      "questionId": "q4",
+      "text": "both"
+    },
+    {
+      "questionId": "q5",
+      "text": "global only"
+    }
+  ],
+  "timestamp": "2026-01-11T22:13:25.728Z",
+  "commitHash": "23d485daee390399da516b71d5bb660c77a0c1f4"
+}
