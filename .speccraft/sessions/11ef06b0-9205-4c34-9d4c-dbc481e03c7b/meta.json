@@ -1,0 +1,13 @@
+{
+  "id": "11ef06b0-9205-4c34-9d4c-dbc481e03c7b",
+  "projectPath": "/Users/pavittra/flappybird",
+  "projectName": "flappybird",
+  "name": "sudoku",
+  "seedPrompt": "build sudoku game",
+  "status": "active",
+  "currentTurn": 1,
+  "maxTurns": 5,
+  "turns": [],
+  "createdAt": "2026-01-11T22:22:20.928Z",
+  "updatedAt": "2026-01-11T22:22:31.209Z"
+}
