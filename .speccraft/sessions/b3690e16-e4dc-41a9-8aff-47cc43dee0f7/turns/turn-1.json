@@ -1,0 +1,59 @@
+{
+  "number": 1,
+  "questions": [
+    {
+      "id": "q1",
+      "text": "What platform are you targeting for this Flappy Bird game - web browser, mobile (iOS/Android), or desktop?",
+      "category": "technical",
+      "hint": "This determines the tech stack and how players will access the game"
+    },
+    {
+      "id": "q2",
+      "text": "What's the primary goal for this project - learning game development, publishing for players, or building a portfolio piece?",
+      "category": "goal",
+      "hint": "This helps determine the level of polish and features needed"
+    },
+    {
+      "id": "q3",
+      "text": "Do you want to add any unique twists to the classic Flappy Bird formula, or keep it faithful to the original gameplay?",
+      "category": "features",
+      "hint": "Examples: power-ups, different bird characters, themed obstacles, multiplayer"
+    },
+    {
+      "id": "q4",
+      "text": "Should the game include persistent features like high score leaderboards, player accounts, or unlockable content?",
+      "category": "features",
+      "hint": "This affects whether you need a backend/database"
+    },
+    {
+      "id": "q5",
+      "text": "What's your timeline and experience level - are you looking to ship something quickly, or take time to learn and build more features?",
+      "category": "timeline",
+      "hint": "Helps scope the MVP vs full feature set"
+    }
+  ],
+  "answers": [
+    {
+      "questionId": "q1",
+      "text": "only web"
+    },
+    {
+      "questionId": "q2",
+      "text": "vibe coding"
+    },
+    {
+      "questionId": "q3",
+      "text": "yes be imaginative on your own"
+    },
+    {
+      "questionId": "q4",
+      "text": "yes"
+    },
+    {
+      "questionId": "q5",
+      "text": ""
+    }
+  ],
+  "timestamp": "2026-01-11T21:47:05.847Z",
+  "commitHash": "e369d7ed9857486ac88e6fed0535616bbe3ab0a9"
+}
