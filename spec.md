@@ -6,12 +6,12 @@
 
 ## Overview
 
-A web-based Sudoku puzzle game designed for casual entertainment across all skill levels, featuring progress saving, statistics tracking, and daily challenges.
+A web-based Sudoku puzzle game designed for casual entertainment across all skill levels, featuring statistics tracking and daily challenges.
 
 ## Goals & Objectives
 
 - [x] Provide an entertaining Sudoku experience for players of all skill levels
-- [x] Support game progress persistence and player statistics
+- [x] Support player statistics tracking
 - [x] Offer daily puzzle challenges to encourage regular engagement
 
 ## Target Users
@@ -19,21 +19,21 @@ A web-based Sudoku puzzle game designed for casual entertainment across all skil
 | User Type | Description | Key Needs |
 |-----------|-------------|-----------|
 | Beginners | New to Sudoku | Hints, error checking, easy puzzles |
-| Intermediate | Casual players | Multiple difficulty levels, progress saving |
+| Intermediate | Casual players | Multiple difficulty levels |
 | Advanced | Experienced players | Hard/expert puzzles, time tracking |
 
 ## Core Features
 
 ### Gameplay
 - Multiple difficulty levels (Easy, Medium, Hard, Expert)
-- Hints system - highlights a single cell to guide the player
+- Hints system - highlights a single cell (max: half of total moves per game)
 - Auto-check for errors - highlights conflicts immediately as entered
 - Pencil marks/notes functionality
-- Unlimited undo/redo moves
+- Undo/redo moves (max: half of total moves, no persistence)
 - Solve/give up option - reveals complete solution (marks game as incomplete in stats)
 
 ### Progression
-- Save/resume game progress (local storage only)
+- No session saving - games must be completed in one sitting
 - Daily puzzles with social sharing
 - Statistics tracking (solve times, win streaks, games completed)
 
@@ -45,47 +45,49 @@ A web-based Sudoku puzzle game designed for casual entertainment across all skil
 
 | Requirement | Specification |
 |-------------|---------------|
-| Platform | Web browser (all browsers including legacy) |
-| Offline Support | Full offline functionality after initial load (PWA) |
-| Puzzle Generation | Local generation only (no external APIs) |
-| Storage | Local storage for progress and stats |
-| Cloud Sync | Not supported |
-| Performance | Fast puzzle generation, responsive UI |
+| Platform | Web browser (desktop + mobile) |
+| Storage | Local storage for stats only (no game sessions) |
+| Offline | Full offline play; daily puzzles require initial fetch |
 
-## Browser Support
+## Edge Cases & Behavior
 
-- Modern browsers (Chrome, Firefox, Safari, Edge)
-- Legacy browser support required
-- Mobile browsers (iOS Safari, Chrome for Android)
-- Responsive design for all screen sizes
+| Scenario | Behavior |
+|----------|----------|
+| Browser closed mid-game | Game is lost, start fresh |
+| Network issues during daily puzzle fetch | Start fresh with new fetch attempt |
+| Network issues during share | Fail silently, allow retry |
+| Tab switching during timed game | Timer continues running (preserve state) |
+| Local storage manipulation | No validation - trust client data |
+| Hint limit reached | Disable hint button for remainder of game |
+| Undo limit reached | Disable undo button until redo frees slots |
 
-## Architecture
+## Data Models
 
-```
-┌─────────────────────────────────────┐
-│           Frontend (PWA)            │
-├─────────────────────────────────────┤
-│  UI Layer (Responsive)              │
-│  Game Logic (Local)                 │
-│  Puzzle Generator (Local)           │
-│  Service Worker (Offline Support)   │
-│  Local Storage (Progress/Stats)     │
-│  Share API (Social Sharing)         │
-└─────────────────────────────────────┘
-```
-
-## Data Storage (Local Only)
-
-- Current game state
-- Saved games per difficulty
-- Player statistics
+### Statistics (persisted)
+- Games played/completed per difficulty
+- Best/average solve times
+- Current/longest win streaks
 - Daily puzzle completion history
-- User preferences
 
-## Out of Scope
+### Game State (in-memory only)
+- Current board state
+- Move history (capped at half total moves)
+- Hints used count
+- Timer value
 
-- User accounts/authentication
-- Cloud synchronization
-- External puzzle APIs
-- Multiplayer features
-- Leaderboards
+## UI Components
+
+- 9x9 Sudoku grid with 3x3 box highlighting
+- Number input pad (1-9)
+- Control buttons: Hint, Undo, Redo, Notes toggle, Solve
+- Difficulty selector
+- Timer display
+- Stats dashboard
+- Daily puzzle section with share button
+
+## Success Metrics
+
+- Daily active users
+- Game completion rate by difficulty
+- Daily puzzle participation rate
+- Share conversion rate

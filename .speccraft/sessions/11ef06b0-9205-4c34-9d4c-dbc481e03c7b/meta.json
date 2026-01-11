@@ -5,7 +5,7 @@
   "name": "sudoku",
   "seedPrompt": "build sudoku game",
   "status": "active",
-  "currentTurn": 3,
+  "currentTurn": 4,
   "maxTurns": 5,
   "turns": [
     {
@@ -125,8 +125,67 @@
       ],
       "timestamp": "2026-01-11T22:29:40.104Z",
       "commitHash": "d20790c652a5cfc1cd0c37240623ba58dba79ff3"
+    },
+    {
+      "number": 3,
+      "questions": [
+        {
+          "id": "q1",
+          "text": "Should the game work offline after initial load, or is an internet connection always required?",
+          "category": "technical",
+          "hint": "Consider PWA capabilities, service workers, and offline puzzle caching"
+        },
+        {
+          "id": "q2",
+          "text": "Do you want to integrate with any external puzzle APIs, or should all puzzles be generated locally?",
+          "category": "integrations",
+          "hint": "External APIs can provide curated puzzles but add a dependency; local generation offers more control"
+        },
+        {
+          "id": "q3",
+          "text": "Should users be able to share their daily puzzle results on social media or with friends?",
+          "category": "integrations",
+          "hint": "Think about share cards, copy-to-clipboard stats, or direct social platform integration"
+        },
+        {
+          "id": "q4",
+          "text": "What browsers and devices must be supported - just modern browsers, or older versions too?",
+          "category": "technical",
+          "hint": "This affects which CSS/JS features you can use and testing requirements"
+        },
+        {
+          "id": "q5",
+          "text": "Should the game support cloud sync so users can continue on different devices?",
+          "category": "integrations",
+          "hint": "This would require user accounts and a backend service vs local-only storage"
+        }
+      ],
+      "answers": [
+        {
+          "questionId": "q1",
+          "text": "yes"
+        },
+        {
+          "questionId": "q2",
+          "text": "no"
+        },
+        {
+          "questionId": "q3",
+          "text": "yes"
+        },
+        {
+          "questionId": "q4",
+          "text": "all"
+        },
+        {
+          "questionId": "q5",
+          "text": "no"
+        }
+      ],
+      "timestamp": "2026-01-11T22:30:35.944Z",
+      "commitHash": "5c8fbcdfe9ae92c027b4ad2324c9e47f6e86b15f"
     }
   ],
   "createdAt": "2026-01-11T22:22:20.928Z",
-  "updatedAt": "2026-01-11T22:30:11.085Z"
+  "updatedAt": "2026-01-11T22:31:08.919Z"
 }
